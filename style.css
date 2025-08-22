@@ -1,0 +1,344 @@
+:root{
+  --bg: #0c0c0c;
+  --card: #141414;
+  --ink: #eaeaea;
+  --muted: #8c8c8c;
+  --border: #2a2a2a;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(0,0,0,.6);
+  --mono: monospace;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height:1.5;
+}
+
+/* topo */
+.topbar{
+  background: #111;
+  border-bottom:1px solid var(--border);
+  padding:8px 0;
+}
+.topbar .wrap{
+  display:flex; justify-content:space-between; align-items:center;
+  width:min(1000px,90vw); margin:0 auto;
+}
+.brand{
+  font-family: var(--mono);
+  font-weight:700;
+  font-size:1.2rem;
+  letter-spacing:.1em;
+}
+.nav a{
+  color: var(--muted);
+  text-decoration:none;
+  margin-left:14px;
+}
+.nav a:hover{ color: var(--ink); }
+
+/* layout */
+.wrap{ width:min(1000px,90vw); margin:0 auto; }
+.grid{
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:18px;
+  padding:20px 0;
+}
+@media(max-width:800px){
+  .grid{ grid-template-columns:1fr; }
+}
+
+/* cards */
+.card{
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+.box{
+  margin-bottom:18px;
+  padding:12px;
+  border-left:3px solid var(--muted);
+}
+
+/* avatar */
+.avatar{
+  width:100%;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  margin-bottom:10px;
+}
+.name{ font-size:1.8rem; margin:0; }
+.status{ color:var(--muted); font-size:.9rem; margin-bottom:14px; }
+
+/* botões */
+.buttons{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.btn{
+  background:#1c1c1c;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:8px;
+  text-align:center;
+  cursor:pointer;
+  color: var(--ink);
+  text-decoration:none;
+  font-size:.9rem;
+}
+.btn:hover{ background:#222; }
+.btn.wide{ grid-column:1/-1; }
+
+/* links */
+.link{ color: var(--ink); border-bottom:1px dashed var(--muted); }
+.link:hover{ color: var(--muted); }
+
+/* rodapé */
+.footer{
+  border-top:1px solid var(--border);
+  padding:16px 0;
+  text-align:center;
+  font-size:.85rem;
+  color:var(--muted);
+}
+
+/* player escondido */
+#playerWrap{ width:0; height:0; overflow:hidden; }
+
+
+.album {
+  width: 100%;
+  margin: 10px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+#ytPlayer { width:0; height:0; overflow:hidden; }
+
+
+ /* efeito neve */
+    @-webkit-keyframes snowflakes-fall {
+      0% { top:-10% }
+      100% { top:100% }
+    }
+    @-webkit-keyframes snowflakes-shake {
+      0%,100% { transform:translateX(0) }
+      50% { transform:translateX(80px) }
+    }
+    @keyframes snowflakes-fall {
+      0% { top:-10% }
+      100% { top:100% }
+    }
+    @keyframes snowflakes-shake {
+      0%,100% { transform:translateX(0) }
+      50% { transform:translateX(80px) }
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -10%;
+      z-index: 9999;
+      user-select: none;
+      pointer-events: none;
+      animation-name: snowflakes-fall, snowflakes-shake;
+      animation-duration: 10s, 3s;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    .snowflake:nth-of-type(1) { left: 10%; animation-delay: 1s,1s }
+    .snowflake:nth-of-type(2) { left: 20%; animation-delay: 6s,.5s }
+    .snowflake:nth-of-type(3) { left: 30%; animation-delay: 4s,2s }
+    .snowflake:nth-of-type(4) { left: 40%; animation-delay: 2s,2s }
+    .snowflake:nth-of-type(5) { left: 50%; animation-delay: 8s,3s }
+    .snowflake:nth-of-type(6) { left: 60%; animation-delay: 6s,2s }
+    .snowflake:nth-of-type(7) { left: 70%; animation-delay: 2.5s,1s }
+    .snowflake:nth-of-type(8) { left: 80%; animation-delay: 1s,0s }
+    .snowflake:nth-of-type(9) { left: 90%; animation-delay: 3s,1.5s }
+
+    * {cursor: url(https://cur.cursors-4u.net/cursors/cur-9/cur265.cur), auto !important;}
+
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 50px auto;
+        }
+
+        .vinyl {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: #111;
+            border: 10px solid #444;
+            position: absolute;
+            animation: rotate 5s infinite linear;
+        }
+
+        .center-hole {
+            width: 40px;
+            height: 40px;
+            background-color: #111;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .cover-container {
+            width: 80%;
+            height: 80%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            overflow: hidden;
+            border-radius: 50%;
+        }
+
+        .cover {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            animation: rotate 5s infinite linear;
+        }
+
+        .cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .cover-hole {
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+        }
+
+
+        body:before {
+            content: " ";
+            height: 100vh;
+            width: 100vw;
+            display: block;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            z-index: 100;
+            background-image: url('https://i.pinimg.com/originals/ff/56/cc/ff56cc0c46bdc7a54d342b95da215945.gif');
+            background-size: cover;
+            background-repeat: no-repeat;
+        background-position:center;
+            animation: yourAnimation 5s ease 0s 1 normal forwards;
+            pointer-events: none;
+        }
+        @keyframes yourAnimation { 0.0%{ opacity: 1;} 75%{ opacity: 1; } 100%{ opacity: 0;} } 
+
+
+
+        body:before {
+            content: " ";
+            height: 100vh;
+            width: 100vw;
+            display: block;
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            z-index: 100;
+            background-image: url('https://i.pinimg.com/originals/ff/56/cc/ff56cc0c46bdc7a54d342b95da215945.gif');
+            background-size: cover;
+            background-repeat: no-repeat;
+        background-position:center;
+            animation: yourAnimation 5s ease 0s 1 normal forwards;
+            pointer-events: none;
+        }
+        @keyframes yourAnimation { 0.0%{ opacity: 1;} 75%{ opacity: 1; } 100%{ opacity: 0;} } 
+
+
+        :root {
+    --polaroid-name: ".:isah:."; /* name displayed on polaroid */
+    --name-size: 1.6em; /* font size of name */
+    --toggle-displayname: none; /* change this to "initial" to restore display name */
+    --polaroid-color:#0c0c0c; 
+    }
+
+    @font-face {
+        font-family: 'teabeer';
+    src: url('https://fluorescent-lights.neocities.org/teabeer.ttf') format('truetype');
+    }
+    .profile h1 {
+    display: var(--toggle-displayname);
+    color: var(--polaroid-color)
+    }
+
+    .general-about .profile-pic {
+    position: relative;
+    filter: drop-shadow(0 0 0.25rem gray);
+    transform: rotate(4deg);
+    margin: 0 20px 8px -5px;
+    transition: transform .5s;
+    }
+
+    .general-about .profile-pic:hover {
+    transform: scale(1.2) rotate(-3deg);
+    }
+
+    .general-about .profile-pic img.avatar {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;   /* ajusta a imagem dentro da polaroid */
+    display: block;
+    }
+
+    .general-about .profile-pic:before {
+    content: var(--polaroid-name);
+    font-family: 'teabeer';
+    font-size: var(--name-size);
+    position: absolute;
+    z-index: 2;
+    bottom: -30px;
+    left: 0px;
+    width: 100%;
+    text-align: center;
+    color: var(--polaroid-color)
+    }
+
+    .general-about .profile-pic:after {
+    content: "";
+    background: url('https://fluorescent-lights.neocities.org/polaroid.png');
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    top: -5px;
+    left: -5px;
+    width: 220px;
+    height: 220px;
+    }
+
+    .mood {
+    margin-top: 50px;
+    }
